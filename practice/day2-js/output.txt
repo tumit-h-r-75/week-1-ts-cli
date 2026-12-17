@@ -1,0 +1,76 @@
+=== 01-scope.js
+var
+undefined undefined
+var: [ 3, 3, 3 ]
+let: [ 0, 1, 2 ]
+
+=== 02-hoisting.js
+hi Tumit
+ReferenceError: Cannot access 'greet' before initialization
+undefined
+
+=== 03-closure-counter.js
+2 9
+undefined
+
+=== 04-once.js
+connecting to db://one...
+true db://one
+
+=== 05-memoize.js
+81 81 81 calls: 1
+fib(80) = 23416728348467684
+fib(80) as BigInt = 23416728348467685 | safe up to 9007199254740991
+
+=== 06-this-bind.js
+Tumit
+undefined
+Tumit
+Hi, I am Rahim!
+Hello, I am Rahim?
+Hey, I am Tumit.
+
+=== 07-prototype-class.js
+Bhulu makes a sound: woof
+true
+true
+true false
+Mini says meow
+
+=== 08-event-loop.js
+1 sync
+6 sync end
+3 promise then
+4 queueMicrotask
+5 second then
+2 setTimeout 0
+
+=== 09-async-order.js
+A start
+B inside async, before await
+C after calling work()
+D after await
+E then
+F timeout
+
+=== 10-immutability.js
+push failed: TypeError
+1 2 3
+1
+0 3
+no city
+
+=== orders-report.js
+Total revenue (paid + shipped): 30150
+Revenue per customer: {
+  Rahim: 3500,
+  Sumi: 6940,
+  Karim: 4050,
+  Tanvir: 12000,
+  Nadia: 720,
+  Mitu: 2940
+}
+Top 3 orders: [ '#8 Tanvir 5600', '#18 Tanvir 4300', '#20 Karim 3900' ]
+{ allHaveItems: true, anyBig: true, firstPending: 2 }
+Original first order still id 1 - array frozen: true
+

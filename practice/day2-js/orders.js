@@ -1,0 +1,23 @@
+// 20 sample orders used by orders-report.js (and later by the TypeScript version)
+export const orders = Object.freeze([
+  { id: 1, customer: 'Rahim', status: 'paid', total: 1200, items: 2, date: '2026-11-02' },
+  { id: 2, customer: 'Karim', status: 'pending', total: 450, items: 1, date: '2026-11-02' },
+  { id: 3, customer: 'Sumi', status: 'paid', total: 3200, items: 4, date: '2026-11-03' },
+  { id: 4, customer: 'Rahim', status: 'shipped', total: 800, items: 1, date: '2026-11-04' },
+  { id: 5, customer: 'Nadia', status: 'cancelled', total: 2500, items: 3, date: '2026-11-04' },
+  { id: 6, customer: 'Karim', status: 'paid', total: 150, items: 1, date: '2026-11-05' },
+  { id: 7, customer: 'Sumi', status: 'shipped', total: 990, items: 2, date: '2026-11-06' },
+  { id: 8, customer: 'Tanvir', status: 'paid', total: 5600, items: 6, date: '2026-11-06' },
+  { id: 9, customer: 'Nadia', status: 'paid', total: 720, items: 1, date: '2026-11-07' },
+  { id: 10, customer: 'Rahim', status: 'pending', total: 300, items: 1, date: '2026-11-08' },
+  { id: 11, customer: 'Mitu', status: 'paid', total: 1850, items: 2, date: '2026-11-09' },
+  { id: 12, customer: 'Tanvir', status: 'shipped', total: 2100, items: 3, date: '2026-11-10' },
+  { id: 13, customer: 'Karim', status: 'cancelled', total: 640, items: 1, date: '2026-11-10' },
+  { id: 14, customer: 'Mitu', status: 'paid', total: 410, items: 1, date: '2026-11-11' },
+  { id: 15, customer: 'Sumi', status: 'paid', total: 2750, items: 3, date: '2026-11-12' },
+  { id: 16, customer: 'Rahim', status: 'shipped', total: 1500, items: 2, date: '2026-11-13' },
+  { id: 17, customer: 'Nadia', status: 'pending', total: 95, items: 1, date: '2026-11-13' },
+  { id: 18, customer: 'Tanvir', status: 'paid', total: 4300, items: 5, date: '2026-11-14' },
+  { id: 19, customer: 'Mitu', status: 'shipped', total: 680, items: 1, date: '2026-11-15' },
+  { id: 20, customer: 'Karim', status: 'paid', total: 3900, items: 4, date: '2026-11-15' },
+].map((o) => Object.freeze(o)));
