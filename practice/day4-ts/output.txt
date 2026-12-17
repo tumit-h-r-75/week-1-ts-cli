@@ -1,0 +1,53 @@
+$ npx tsx practice/day4-ts/order-types.ts
+divide -> 2.5
+wrap -> 3 items
+summaries -> [
+  { id: 1, status: 'paid', customer: 'Rahim', total: 900 },
+  { id: 2, status: 'pending', customer: 'Sumi', total: 420 }
+]
+paid -> [ '#1 paid on 2026-11-02' ]
+counts -> { pending: 1, paid: 1, shipped: 0, cancelled: 0 }
+labels -> [ 'paid, not shipped', 'waiting for payment' ]
+describe -> [
+  'string of length 2',
+  'number 4.3',
+  'date 2026-12-01',
+  'looks like an order',
+  'something else'
+]
+newOrder / patch / sample -> pending { status: 'cancelled' } 420
+
+$ npx tsx practice/day4-ts/orders-report.ts
+Total revenue (paid + shipped): 30150
+Revenue per customer: {
+  Rahim: 3500,
+  Sumi: 6940,
+  Karim: 4050,
+  Tanvir: 12000,
+  Nadia: 720,
+  Mitu: 2940
+}
+Top 3 orders: [ '#8 Tanvir 5600', '#18 Tanvir 4300', '#20 Karim 3900' ]
+{ firstPending: 2 }
+Original first order still id 1
+
+$ npx tsx practice/day4-ts/zod-users.ts
+┌─────────┬────────────────────┬─────────────────────────────┬─────────────────┬──────────┐
+│ (index) │ name               │ email                       │ city            │ lat      │
+├─────────┼────────────────────┼─────────────────────────────┼─────────────────┼──────────┤
+│ 0       │ 'Leanne Graham'    │ 'Sincere@april.biz'         │ 'Gwenborough'   │ -37.3159 │
+│ 1       │ 'Ervin Howell'     │ 'Shanna@melissa.tv'         │ 'Wisokyburgh'   │ -43.9509 │
+│ 2       │ 'Clementine Bauch' │ 'Nathan@yesenia.net'        │ 'McKenziehaven' │ -68.6102 │
+│ 3       │ 'Patricia Lebsack' │ 'Julianne.OConner@kory.org' │ 'South Elvis'   │ 29.4572  │
+│ 4       │ 'Chelsey Dietrich' │ 'Lucio_Hettinger@annie.ca'  │ 'Roscoeview'    │ -31.8129 │
+└─────────┴────────────────────┴─────────────────────────────┴─────────────────┴──────────┘
+
+Broken user rejected:
+✖ Invalid email address
+  → at email
+✖ Invalid input: expected string, received number
+  → at address.city
+✖ Invalid input: expected number, received NaN
+  → at address.geo.lat
+
+parse() threw a ZodError with 6 issues
