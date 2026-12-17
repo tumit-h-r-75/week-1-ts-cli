@@ -1,0 +1,58 @@
+$ npx tsx src/cli.ts zod yup joi valibot
+Package  Version  Weekly downloads  Unpacked size  Deps  License       Known vulns
+-------  -------  ----------------  -------------  ----  ------------  -----------
+zod      4.6.7         504,975,027         5.9 MB     0  MIT                     0
+valibot  1.6.0          41,049,689         1.8 MB     0  MIT                     0
+joi      18.3.2         36,694,896         1.8 MB     7  BSD-3-Clause            0
+yup      1.7.1          18,185,507       264.1 kB     4  MIT                     0
+
+4 checked, 0 failed in 1.42s
+(exit 0)
+
+$ npx tsx src/cli.ts express fastify koa lodash@4.17.20 not-a-real-pkg-xyz --sort size
+Package  Version  Weekly downloads  Unpacked size  Deps  License  Known vulns
+-------  -------  ----------------  -------------  ----  -------  -----------
+koa      3.3.1          10,981,951        69.8 kB    18  MIT                0
+express  5.3.0         228,680,388        74.8 kB    28  MIT                0
+lodash   4.17.20       221,766,076         1.3 MB     0  MIT              4 !
+fastify  5.12.10        25,670,073         3.0 MB    15  MIT                0
+
+! lodash@4.17.20 has known vulnerabilities:
+  - GHSA-29mw-wpgm-hmr9: Regular Expression Denial of Service (ReDoS) in lodash
+  - GHSA-35jh-r3h4-6jhm: Command Injection in lodash
+  - GHSA-r5fr-rjxr-66jc: lodash vulnerable to Code Injection via `_.template` imports key names
+  - GHSA-xxjr-mmjv-4gpg: Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions
+
+Could not check 1 package(s):
+  x not-a-real-pkg-xyz: npm registry: 404 Not Found
+
+4 checked, 1 failed in 1.38s
+(exit 1)
+
+$ npx tsx src/cli.ts zod --timeout 150
+
+Could not check 1 package(s):
+  x zod: npm registry: no response after 150 ms
+
+0 checked, 1 failed in 0.17s
+(exit 1)
+
+$ npx tsx src/cli.ts "Bad Name" --sort stars
+Error: --sort must be one of: downloads, size, deps, vulns, name
+
+Usage: pkgcheck <package[@version]>... [options]
+
+Compare npm packages: latest version, weekly downloads, size,
+dependencies, license and known vulnerabilities (OSV).
+
+Options:
+  --timeout <ms>   give up on a request after this many ms (default 5000)
+  --sort <key>     downloads | size | deps | vulns | name (default downloads)
+  --json           print JSON instead of a table
+  -h, --help       show this help
+
+Examples:
+  pkgcheck zod yup joi valibot
+  pkgcheck express fastify koa --sort size
+  pkgcheck lodash@4.17.20 --timeout 3000
+(exit 2)
