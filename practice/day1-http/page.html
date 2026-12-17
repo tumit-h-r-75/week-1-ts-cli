@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CORS and cache test</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto}pre{background:#f4f4f4;padding:12px}</style>
+</head>
+<body>
+  <h1>CORS and cache test</h1>
+  <p>This page is on <code>localhost:4311</code>, the API on <code>localhost:4310</code>, so every call is cross-origin.</p>
+  <button id="get">GET /api/data</button>
+  <button id="put">PUT /api/data (needs a preflight)</button>
+  <pre id="out">Open DevTools -> Network, then click.</pre>
+  <script>
+    const out = document.getElementById('out');
+    const show = (text) => (out.textContent = text);
+
+    document.getElementById('get').addEventListener('click', async () => {
+      const res = await fetch('http://localhost:4310/api/data');
+      show(`${res.status}\n${await res.text()}`);
+    });
+
+    document.getElementById('put').addEventListener('click', async () => {
+      try {
+        const res = await fetch('http://localhost:4310/api/data', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'text/plain', 'X-Demo': '1' },
+          body: 'changed from the browser',
+        });
+        show(`${res.status}\n${await res.text()}`);
+      } catch (e) {
+        show(`Blocked: ${e.message} (look at the Console for the CORS message)`);
+      }
+    });
+  </script>
+</body>
+</html>

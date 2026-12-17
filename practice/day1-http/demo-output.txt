@@ -1,0 +1,26 @@
+$ bash practice/day1-http/demo.sh   (with server.ts running)
+
+### 1. Allowed origin -> Access-Control-Allow-Origin is sent
+HTTP/1.1 200 OK
+Access-Control-Allow-Origin: http://localhost:4311
+ETag: "83097221375dbce1"
+Cache-Control: max-age=10
+
+### 2. Other origin -> no Access-Control-Allow-Origin, so a browser would block reading it
+HTTP/1.1 200 OK
+
+### 3. Preflight the browser sends before PUT with a custom header
+HTTP/1.1 204 No Content
+Access-Control-Allow-Origin: http://localhost:4311
+Access-Control-Allow-Methods: GET, PUT
+Access-Control-Allow-Headers: Content-Type, X-Demo
+Access-Control-Max-Age: 600
+
+### 4. Ask again with the ETag -> 304 Not Modified, no body
+ETag was "83097221375dbce1"
+HTTP/1.1 304 Not Modified
+ETag: "83097221375dbce1"
+
+### 5. After a PUT the data changed, so the old ETag gives 200 again
+HTTP/1.1 200 OK
+ETag: "cef1dbdfeea5aafe"
