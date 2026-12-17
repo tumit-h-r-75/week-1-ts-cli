@@ -1,0 +1,29 @@
+$ npx tsx practice/day5-dsa/timing.ts
+n = 1,000
+  filter + indexOf  O(n²)           0.8 ms
+  Set               O(n)            0.4 ms
+n = 10,000
+  filter + indexOf  O(n²)          50.7 ms
+  Set               O(n)            1.6 ms
+n = 50,000
+  filter + indexOf  O(n²)        1328.3 ms
+  Set               O(n)            6.7 ms
+1,000 lookups in a sorted array of 1,000,000
+  indexOf           O(n)         1064.4 ms
+  binary search     O(log n)        1.0 ms
+sort without a compare function compares strings:
+  [10, 9, 1, 100].sort()                -> [ 1, 10, 100, 9 ]
+  [10, 9, 1, 100].sort((a, b) => a - b) -> [ 1, 9, 10, 100 ]
+
+$ node --expose-gc --import tsx practice/day5-dsa/interval-leak.ts
+without cleanup:
+  start                    timers:    0  listeners:    0  heap:   6.8 MB
+  after page 1 removed     timers:  500  listeners:  500  heap:  13.2 MB
+  after page 2 removed     timers: 1000  listeners: 1000  heap:  19.4 MB
+  after page 3 removed     timers: 1500  listeners: 1500  heap:  25.6 MB
+
+with clearInterval + bus.off():
+  start                    timers:    0  listeners:    0  heap:   7.0 MB
+  after page 1 removed     timers:    0  listeners:    0  heap:   7.1 MB
+  after page 2 removed     timers:    0  listeners:    0  heap:   7.2 MB
+  after page 3 removed     timers:    0  listeners:    0  heap:   7.3 MB
