@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PackageReport } from '../src/check.js';
-import { formatBytes, formatNumber, renderTable, sortReports } from '../src/format.js';
+import { formatBytes, formatNumber, renderTable, sortReports, textReport } from '../src/format.js';
 
 const report = (name: string, downloads: number, size: number | null): PackageReport => ({
   name,
@@ -32,5 +32,29 @@ describe('format helpers', () => {
   it('aligns table columns', () => {
     const table = renderTable(['Name', 'N'], [['zod', '5'], ['valibot', '12']], ['left', 'right']);
     expect(table).toBe(['Name      N', '-------  --', 'zod       5', 'valibot  12'].join('\n'));
+  });
+});
+
+describe('textReport', () => {
+  it('starts with the failures when nothing could be checked', () => {
+    const text = textReport([], [{ input: 'zod', reason: 'npm registry: no response after 150 ms' }], '0.17');
+    expect(text).toBe(
+      [
+        'Could not check 1 package(s):',
+        '  x zod: npm registry: no response after 150 ms',
+        '',
+        '0 checked, 1 failed in 0.17s',
+      ].join('\n'),
+    );
+  });
+
+  it('lists vulnerabilities after the table', () => {
+    const vulnerable = {
+      ...report('lodash', 10, 100),
+      vulnerabilities: [{ id: 'GHSA-1', summary: 'bad' }, { id: 'GHSA-2', summary: null }],
+    };
+    const text = textReport([vulnerable], [], '1.00');
+    expect(text).toContain('! lodash@1.0.0 has known vulnerabilities:\n  - GHSA-1: bad\n  - GHSA-2');
+    expect(text.endsWith('\n\n1 checked, 0 failed in 1.00s')).toBe(true);
   });
 });

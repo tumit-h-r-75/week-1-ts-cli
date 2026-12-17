@@ -1,4 +1,4 @@
-import type { PackageReport } from './check.js';
+import type { Failure, PackageReport } from './check.js';
 
 export const SORT_KEYS = ['downloads', 'size', 'deps', 'vulns', 'name'] as const;
 export type SortKey = (typeof SORT_KEYS)[number];
@@ -68,4 +68,38 @@ export function reportTable(reports: readonly PackageReport[]): string {
     ]),
     ['left', 'left', 'right', 'right', 'right', 'left', 'right'],
   );
+}
+
+/**
+ * Everything the CLI prints in text mode. Sections are separated by one blank
+ * line and empty sections are left out, so the output never starts with a gap.
+ */
+export function textReport(
+  reports: readonly PackageReport[],
+  failures: readonly Failure[],
+  seconds: string,
+): string {
+  const sections: string[] = [];
+  if (reports.length > 0) sections.push(reportTable(reports));
+
+  for (const r of reports.filter((r) => r.vulnerabilities.length > 0)) {
+    sections.push(
+      [
+        `! ${r.name}@${r.version} has known vulnerabilities:`,
+        ...r.vulnerabilities.map((v) => `  - ${v.id}${v.summary ? `: ${v.summary}` : ''}`),
+      ].join('\n'),
+    );
+  }
+
+  if (failures.length > 0) {
+    sections.push(
+      [
+        `Could not check ${failures.length} package(s):`,
+        ...failures.map((f) => `  x ${f.input}: ${f.reason}`),
+      ].join('\n'),
+    );
+  }
+
+  sections.push(`${reports.length} checked, ${failures.length} failed in ${seconds}s`);
+  return sections.join('\n\n');
 }
