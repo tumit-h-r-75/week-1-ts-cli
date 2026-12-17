@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseCli, USAGE } from './args.js';
 import { checkAll } from './check.js';
-import { reportTable, sortReports } from './format.js';
+import { sortReports, textReport } from './format.js';
 
 async function main(): Promise<number> {
   const options = parseCli(process.argv.slice(2));
@@ -23,21 +23,7 @@ async function main(): Promise<number> {
   if (json) {
     console.log(JSON.stringify({ reports: sorted, failures }, null, 2));
   } else {
-    if (sorted.length > 0) console.log(reportTable(sorted));
-
-    const withVulns = sorted.filter((r) => r.vulnerabilities.length > 0);
-    for (const r of withVulns) {
-      console.log(`\n! ${r.name}@${r.version} has known vulnerabilities:`);
-      for (const v of r.vulnerabilities) {
-        console.log(`  - ${v.id}${v.summary ? `: ${v.summary}` : ''}`);
-      }
-    }
-
-    if (failures.length > 0) {
-      console.log(`\nCould not check ${failures.length} package(s):`);
-      for (const f of failures) console.log(`  x ${f.input}: ${f.reason}`);
-    }
-    console.log(`\n${sorted.length} checked, ${failures.length} failed in ${seconds}s`);
+    console.log(textReport(sorted, failures, seconds));
   }
 
   return failures.length > 0 ? 1 : 0;

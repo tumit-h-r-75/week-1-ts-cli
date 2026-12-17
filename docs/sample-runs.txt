@@ -6,7 +6,7 @@ valibot  1.6.0          41,049,689         1.8 MB     0  MIT                    
 joi      18.3.2         36,694,896         1.8 MB     7  BSD-3-Clause            0
 yup      1.7.1          18,185,507       264.1 kB     4  MIT                     0
 
-4 checked, 0 failed in 1.42s
+4 checked, 0 failed in 1.16s
 (exit 0)
 
 $ npx tsx src/cli.ts express fastify koa lodash@4.17.20 not-a-real-pkg-xyz --sort size
@@ -26,11 +26,10 @@ fastify  5.12.10        25,670,073         3.0 MB    15  MIT                0
 Could not check 1 package(s):
   x not-a-real-pkg-xyz: npm registry: 404 Not Found
 
-4 checked, 1 failed in 1.38s
+4 checked, 1 failed in 1.66s
 (exit 1)
 
 $ npx tsx src/cli.ts zod --timeout 150
-
 Could not check 1 package(s):
   x zod: npm registry: no response after 150 ms
 
