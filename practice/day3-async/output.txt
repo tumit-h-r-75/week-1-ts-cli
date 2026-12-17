@@ -1,0 +1,26 @@
+$ npx tsx practice/day3-async/jsonplaceholder.ts
+user 999 failed: 404 for https://jsonplaceholder.typicode.com/users/999
+got 4 of 5 users in 1058 ms
+┌─────────┬────────────────────┬───────┬────────────────────────────────────────────┐
+│ (index) │ user               │ posts │ first                                      │
+├─────────┼────────────────────┼───────┼────────────────────────────────────────────┤
+│ 0       │ 'Leanne Graham'    │ 10    │ 'sunt aut facere repellat provident occae' │
+│ 1       │ 'Ervin Howell'     │ 10    │ 'et ea vero quia laudantium autem'         │
+│ 2       │ 'Clementine Bauch' │ 10    │ 'asperiores ea ipsam voluptatibus modi mi' │
+│ 3       │ 'Chelsey Dietrich' │ 10    │ 'non est facere'                           │
+└─────────┴────────────────────┴───────┴────────────────────────────────────────────┘
+slow request cancelled: AbortError
+bad domain: fetch failed (Error: getaddrinfo ENOTFOUND this-domain-does-not-exist.invalid)
+total 2142 ms
+
+$ npx tsx practice/day3-async/all-vs-allsettled.ts
+all        -> rejected "B failed" after 209 ms
+allSettled -> [ 'ok A', 'error B failed', 'ok C' ]
+race       -> timeout
+any        -> Y
+
+$ npx tsx practice/day3-async/sequential-vs-parallel.ts
+sequential: 1161 ms
+parallel:   375 ms
+same result: true
+without await: Promise { <pending> }

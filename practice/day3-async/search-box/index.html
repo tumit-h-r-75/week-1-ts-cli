@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product search (plain JavaScript)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Product search</h1>
+    <form id="search-form">
+      <label for="q">Search products</label>
+      <input id="q" name="q" type="search" placeholder="phone, laptop, perfume..." autocomplete="off">
+    </form>
+    <p id="recent" aria-live="polite"></p>
+    <p id="status" aria-live="polite">Type at least 2 letters.</p>
+    <ul id="results"></ul>
+    <div id="sentinel" aria-hidden="true"></div>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
