@@ -91,6 +91,10 @@ export function textReport(
     );
   }
 
+  for (const r of reports.filter((r) => r.deprecated !== null)) {
+    sections.push(`! ${r.name}@${r.version} is deprecated: ${r.deprecated}`);
+  }
+
   if (failures.length > 0) {
     sections.push(
       [

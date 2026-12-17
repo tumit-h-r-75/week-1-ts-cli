@@ -9,6 +9,7 @@ const report = (name: string, downloads: number, size: number | null): PackageRe
   weeklyDownloads: downloads,
   unpackedSize: size,
   dependencies: 0,
+  deprecated: null,
   vulnerabilities: [],
 });
 
@@ -56,5 +57,12 @@ describe('textReport', () => {
     const text = textReport([vulnerable], [], '1.00');
     expect(text).toContain('! lodash@1.0.0 has known vulnerabilities:\n  - GHSA-1: bad\n  - GHSA-2');
     expect(text.endsWith('\n\n1 checked, 0 failed in 1.00s')).toBe(true);
+  });
+
+  it('warns about deprecated versions', () => {
+    const old = { ...report('request', 10, 100), deprecated: 'request has been deprecated' };
+    expect(textReport([old], [], '1.00')).toContain(
+      '! request@1.0.0 is deprecated: request has been deprecated',
+    );
   });
 });

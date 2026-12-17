@@ -9,6 +9,8 @@ export const RegistryVersion = z.object({
   name: z.string(),
   version: z.string(),
   description: z.string().optional(),
+  /** only present when this version is deprecated: the author's message */
+  deprecated: z.string().optional(),
   license: z.union([z.string(), z.object({ type: z.string() })]).optional(),
   dependencies: z.record(z.string(), z.string()).optional(),
   dist: z.object({
