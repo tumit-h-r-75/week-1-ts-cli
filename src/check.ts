@@ -23,6 +23,8 @@ export interface PackageReport {
   weeklyDownloads: number;
   unpackedSize: number | null;
   dependencies: number;
+  /** the deprecation message, or null when the version is not deprecated */
+  deprecated: string | null;
   vulnerabilities: { id: string; summary: string | null }[];
 }
 
@@ -89,6 +91,7 @@ export async function checkPackage(
     weeklyDownloads: downloads.downloads,
     unpackedSize: meta.dist.unpackedSize ?? null,
     dependencies: Object.keys(meta.dependencies ?? {}).length,
+    deprecated: meta.deprecated ?? null,
     vulnerabilities: (osv.vulns ?? []).map((v) => ({
       id: v.id,
       summary: v.summary ?? null,

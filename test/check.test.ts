@@ -48,6 +48,7 @@ describe('checkPackage', () => {
       weeklyDownloads: 100,
       unpackedSize: 6_186_000,
       dependencies: 0,
+      deprecated: null,
       vulnerabilities: [],
     });
     expect(fetchMock).toHaveBeenCalledTimes(3);
@@ -81,6 +82,24 @@ describe('checkPackage', () => {
     await expect(checkPackage({ name: 'zod' }, { timeoutMs: 50 })).rejects.toThrow(
       'no response after 50 ms',
     );
+  });
+
+  it('passes on the deprecation message from the registry', async () => {
+    vi.stubGlobal(
+      'fetch',
+      fakeApis({
+        'registry.npmjs.org': () =>
+          json({
+            name: 'request',
+            version: '2.88.2',
+            deprecated: 'request has been deprecated',
+            dist: {},
+          }),
+      }),
+    );
+
+    const report = await checkPackage({ name: 'request' }, { timeoutMs: 1000 });
+    expect(report.deprecated).toBe('request has been deprecated');
   });
 });
 
