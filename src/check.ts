@@ -43,6 +43,9 @@ async function getJson<T>(
   try {
     const data = await fetchJson(url, {
       timeoutMs: opts.timeoutMs,
+      // one more try on 5xx / network errors; all three calls only read data,
+      // so asking twice is safe (the OSV POST is a query, it changes nothing)
+      retries: 1,
       ...(init && { init }),
     });
     return parseWith(schema, data, source);

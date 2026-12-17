@@ -69,13 +69,13 @@ checkPackage:
 
 | File | What it does |
 | --- | --- |
-| [src/http.ts](src/http.ts) | `fetchJson()`: fetch with `AbortSignal.timeout`, non-2xx becomes `HttpError`. It returns `unknown`, never `any` |
+| [src/http.ts](src/http.ts) | `fetchJson()`: fetch with `AbortSignal.timeout`, non-2xx becomes `HttpError`, one retry on 5xx/network errors. It returns `unknown`, never `any` |
 | [src/errors.ts](src/errors.ts) | `HttpError`, `TimeoutError`, `NetworkError`, `DataShapeError` so each failure says what happened |
 | [src/schemas.ts](src/schemas.ts) | Zod schemas for the three APIs. Types come from `z.infer`, so schema and type can't drift |
 | [src/check.ts](src/check.ts) | builds a `PackageReport` for one package, and `checkAll` for many |
 | [src/format.ts](src/format.ts) | number/byte formatting, sorting (on a copy), the text table |
 | [src/args.ts](src/args.ts), [src/spec.ts](src/spec.ts) | flags and `name@version` parsing, returning a `Result` instead of throwing |
-| [test/](test/) | 12 tests. `fetch` is replaced with a fake, so they cover bad data, timeouts and one failing package without the internet |
+| [test/](test/) | Tests (31 after the week 2 PRs). `fetch` is replaced with a fake, so they cover bad data, timeouts and one failing package without the internet |
 
 Some decisions:
 
@@ -132,5 +132,5 @@ happen in code.
 
 - The search box (Day 3) was written but I only syntax-checked it with `node --check`. I still need to
   try it properly in a browser.
-- pkgcheck makes one request per API per package. With many packages it could hit rate limits. It
-  has no retry yet.
+- pkgcheck makes one request per API per package. With many packages it could hit rate limits.
+  It retries once on 5xx and network errors, but doesn't handle `429 Retry-After` yet.
